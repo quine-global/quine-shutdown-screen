@@ -1,0 +1,10 @@
+# The test's container: Fedora with what quine-shutdown-screen needs, plus a
+# KWin to run headless, a D-Bus daemon for a private bus, and Spectacle for
+# screenshots of that KWin. Nothing from the host's session gets in.
+FROM registry.fedoraproject.org/fedora:45
+RUN dnf install -y --setopt=install_weak_deps=False \
+      python3-pyqt6 layer-shell-qt qt6-qtwayland qt6-qtdeclarative systemd \
+      dbus-daemon kwin-wayland spectacle xorg-x11-server-Xwayland \
+      mesa-dri-drivers libglvnd-gles libglvnd-egl mesa-libEGL mesa-libgbm \
+      google-noto-sans-fonts && \
+    dnf clean all
