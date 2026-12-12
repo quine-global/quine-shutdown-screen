@@ -38,7 +38,7 @@ from login. It has no window until a logout starts.
 - **App prompts stay visible:** a KWin script loaded for the logout
   (`bring-up-prompts.js`) puts what apps ask while closing ("Save
   changes?") above the dim. It asks the helper how far the logout is
-  (`org.quine.ShutdownScreen` `Phase`, every half second):
+  (`com.quineglobal.ShutdownScreen` `Phase`, every half second):
   - `logout`: windows that appear (an app's dialog) come up at once.
   - `closing`: 3 seconds after KWin was asked to close the windows
     (`org.kde.KWin.Session.closeWaylandWindows`, from `plasma-shutdown`),

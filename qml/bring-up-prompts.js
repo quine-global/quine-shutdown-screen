@@ -2,7 +2,7 @@
 // README): what apps ask while closing ("Save changes?") comes up above
 // the dimmed screen instead of hiding behind it.
 //
-// It asks shutdown-screen (org.quine.ShutdownScreen Phase) every half
+// It asks shutdown-screen (com.quineglobal.ShutdownScreen Phase) every half
 // second how far the logout is:
 //   "logout"   windows that appear (an app's dialog) come up;
 //   "closing"  KWin asked the windows to close a few seconds ago: those
@@ -66,7 +66,7 @@ poll.timeout.connect(() => {
         stop();
         return;
     }
-    callDBus("org.quine.ShutdownScreen", "/ShutdownScreen", "org.quine.ShutdownScreen", "Phase",
+    callDBus("com.quineglobal.ShutdownScreen", "/ShutdownScreen", "com.quineglobal.ShutdownScreen", "Phase",
         (answer) => {
             unanswered = 0;
             if (phase === "idle") {

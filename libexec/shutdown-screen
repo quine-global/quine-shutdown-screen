@@ -16,7 +16,7 @@ hides the screen again.
 
 What apps ask while closing ("Save changes?") must not be hidden behind
 the dim. A KWin script (bring-up-prompts.js), loaded for the logout, puts
-those windows above it. It asks us, over D-Bus (org.quine.ShutdownScreen,
+those windows above it. It asks us, over D-Bus (com.quineglobal.ShutdownScreen,
 Phase), how far the logout is:
   "logout"   new windows (dialogs) come up as they appear;
   "closing"  KWin asked the apps' windows to close (plasma-shutdown calls
@@ -44,7 +44,7 @@ from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtQml import QQmlApplicationEngine
 
 DATA = os.environ.get("QUINE_SHUTDOWN_SCREEN_DATA", "/usr/share/quine-linux/shutdown-screen")
-SERVICE = "org.quine.ShutdownScreen"
+SERVICE = "com.quineglobal.ShutdownScreen"
 SHUTDOWN = "org.kde.Shutdown"
 KWIN_SCRIPT = "quine-shutdown-bring-up-prompts"
 # How long apps get to close their windows before those still open come up
@@ -97,7 +97,7 @@ class Screen(QObject):
 
 @pyqtClassInfo("D-Bus Interface", SERVICE)
 class Adaptor(QDBusAbstractAdaptor):
-    """org.quine.ShutdownScreen.Phase(), for bring-up-prompts.js."""
+    """com.quineglobal.ShutdownScreen.Phase(), for bring-up-prompts.js."""
 
     def __init__(self, screen):
         super().__init__(screen)
@@ -215,7 +215,7 @@ def main():
             sys.exit(f"usage: {sys.argv[0]} [--preview shutdown|reboot|logout]")
 
     app = QGuiApplication(sys.argv)
-    app.setDesktopFileName("org.quine.ShutdownScreen")
+    app.setDesktopFileName("com.quineglobal.ShutdownScreen")
     app.setQuitOnLastWindowClosed(False)
     signal.signal(signal.SIGTERM, lambda *_: app.quit())
     signal.signal(signal.SIGINT, lambda *_: app.quit())
